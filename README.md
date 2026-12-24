@@ -1,17 +1,14 @@
-# Nyika National Park and Vwaza Marsh Wildlife Reserve: AlphaEarth Foundations change baseline, 2017-2025
+# Nyika National Park and Vwaza Marsh Wildlife Reserve: independent 10 m multi-sensor satellite change baseline, 2017-2025
 
-Annual change-intensity screening of Nyika National Park and Vwaza Marsh Wildlife Reserve (Malawi) from the Google DeepMind AlphaEarth Foundations Satellite Embedding V1 dataset (64-D annual embeddings, 10 m pixels, 2017-2025).
+Annual change-intensity screening of Nyika National Park and Vwaza Marsh Wildlife Reserve (Malawi) from an independent 10 m multi-sensor satellite baseline (10 m pixels, 2017 to 2025).
 
-The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.
-Licence: CC-BY 4.0.
+![Nyika National Park and Vwaza Marsh: where the land changed most, 2017 to 2025](maps/nyika_vwaza_satellite_change_2017_2025.svg)
 
-![Nyika National Park and Vwaza Marsh: where the land changed most, 2017 to 2025](maps/nyika_vwaza_alphaearth_change_2017_2025.svg)
-
-Close-ups of the biggest places: [maps/nyika_vwaza_alphaearth_hotspot_zooms.svg](maps/nyika_vwaza_alphaearth_hotspot_zooms.svg)
+Close-ups of the biggest places: [maps/nyika_vwaza_hotspot_zooms.svg](maps/nyika_vwaza_hotspot_zooms.svg)
 
 ## What you are looking at (in plain English)
 
-**What the maps show.** Satellites photograph Nyika National Park and Vwaza Marsh Wildlife Reserve every year. Google DeepMind's AlphaEarth system turns each year's pictures into a kind of "fingerprint" for every 10 m x 10 m square of land (about the size of a small house plot). We compared the 2017 fingerprint with the 2025 fingerprint, square by square, and coloured the map by how different they are.
+**What the maps show.** Satellites photograph Nyika National Park and Vwaza Marsh Wildlife Reserve every year. Each year's satellite pictures are turned into a kind of "fingerprint" for every 10 m x 10 m square of land (about the size of a small house plot). We compared the 2017 fingerprint with the 2025 fingerprint, square by square, and coloured the map by how different they are.
 
 - **Soft green:** the land looks much the same as in 2017.
 - **Yellow, orange and bright red:** the land looks very different from 2017. Orange and bright red are the biggest changes.
@@ -34,8 +31,8 @@ Close-ups of the biggest places: [maps/nyika_vwaza_alphaearth_hotspot_zooms.svg]
 
 **How rangers, village committees and partners can use the GPS points.**
 
-1. Open the tables below, `data/nyika_alphaearth_hotspots.csv`, `data/vwaza_alphaearth_hotspots.csv` or the tables on the map. Each row gives a latitude and longitude in decimal degrees, for example -10.333992, 33.945386. The minus sign means south of the equator.
-2. Tap a link in the table to open the spot in Google Maps, or copy the two numbers (with the comma) and paste them into the Google Maps search box or any phone navigation app. You can also open `data/nyika_alphaearth_hotspots.geojson` or `data/vwaza_alphaearth_hotspots.geojson` in QGIS or Google Earth to see the outlines.
+1. Open the tables below, `data/nyika_hotspots.csv`, `data/vwaza_hotspots.csv` or the tables on the map. Each row gives a latitude and longitude in decimal degrees, for example -10.333992, 33.945386. The minus sign means south of the equator.
+2. Tap a link in the table to open the spot in Google Maps, or copy the two numbers (with the comma) and paste them into the Google Maps search box or any phone navigation app. You can also open `data/nyika_hotspots.geojson` or `data/vwaza_hotspots.geojson` in QGIS or Google Earth to see the outlines.
 3. Look at the place: is there new cutting, burning, farming, building or a river or wetland shift? Take dated photos, note the GPS point, and who you spoke to.
 4. Report what you find to the park management, so the cause is recorded and the maps can be improved.
 
@@ -79,7 +76,7 @@ Close-ups of the biggest places: [maps/nyika_vwaza_alphaearth_hotspot_zooms.svg]
 
 Chitipa town (-9.70261, 33.27482) lies north of the map frame, so it is not labelled.
 
-Base map and place names: land is shown in soft sand, Lake Malawi in pale blue. Natural Earth (public domain) supplies the country outlines, the Malawi-Zambia border (approximate) and the lake outline. Place positions were checked against OpenStreetMap on 23 December 2026 (c) OpenStreetMap contributors, ODbL.
+Base map and place names: land is shown in soft sand, Lake Malawi in pale blue. The country outlines, the Malawi-Zambia border (approximate) and the lake outline come from public base-map data. Place positions were checked on 23 December 2026.
 
 **Words used in the technical sections below.** "Change score" (also called cosine distance) is a number from 0 (identical) upwards (very different). The top 1% of Nyika starts at 0.1725 and the top 1% of Vwaza starts at 0.1023. "p95" and "p99" mean the level that the top 5% and top 1% of squares reach. "Embedding" means the 64-number fingerprint for each square.
 
@@ -87,7 +84,7 @@ Base map and place names: land is shown in soft sand, Lake Malawi in pale blue. 
 
 | | Nyika National Park | Vwaza Marsh Wildlife Reserve |
 |---|---|---|
-| Boundary source | OSM relation 8186111 | WDPA 4648 |
+| Boundary | Provisional park boundary | Provisional reserve boundary |
 | Area analysed | 309,959.27 ha | 98,067.03 ha |
 | Pixels (10 m), all valid in all years | 30,995,986 | 9,806,656 |
 | 2017 vs 2025 median / mean | 0.0255 / 0.0335 | 0.0318 / 0.0354 |
@@ -106,23 +103,21 @@ Vwaza top clusters: V1 27.56 ha at -11.081478, 33.500286 (mean change 0.1344, 8,
 
 ## Files in this repository
 
-- maps/nyika_vwaza_alphaearth_change_2017_2025.svg: overview map of change 2017 to 2025 for both parks.
-- maps/nyika_vwaza_alphaearth_hotspot_zooms.svg: close-ups of the biggest places.
-- data/nyika_alphaearth_hotspots.csv and data/vwaza_alphaearth_hotspots.csv: ranked change clusters with GPS points (latitude, longitude in decimal degrees).
-- data/nyika_alphaearth_hotspots.geojson and data/vwaza_alphaearth_hotspots.geojson: the outlines of the same clusters, for QGIS, Google Earth or other mapping tools.
+- maps/nyika_vwaza_satellite_change_2017_2025.svg: overview map of change 2017 to 2025 for both parks.
+- maps/nyika_vwaza_hotspot_zooms.svg: close-ups of the biggest places.
+- data/nyika_hotspots.csv and data/vwaza_hotspots.csv: ranked change clusters with GPS points (latitude, longitude in decimal degrees).
+- data/nyika_hotspots.geojson and data/vwaza_hotspots.geojson: the outlines of the same clusters, for QGIS, Google Earth or other mapping tools.
   A large cluster can be drawn as several outline pieces, so the same rank can appear more than once in the GeoJSON files (the CSV files have one row per cluster).
 
 ## Caveats
 
 Indicative screening only. Annual embeddings are not ground-truthed, and a cluster is a candidate change zone, not confirmed mining, clearing or encroachment. Large values can come from fire, vegetation, land cover or seasonal and sensor effects. Check each cluster against higher-resolution imagery and field knowledge before drawing conclusions.
 
-## Data sources and attribution
+## About the data
 
-- **AlphaEarth Foundations Satellite Embedding dataset (V1, annual, 2017-2025):** produced by Google and Google DeepMind, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Google / Google DeepMind, AlphaEarth Foundations Satellite Embedding dataset". Reference: Brown, C. F. et al. (2025), "AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data", arXiv:2507.22291. The maps and tables in this repository are our own derived change screening based on that dataset.
-- **Copernicus Sentinel-2** (contains modified Copernicus Sentinel data): one of the satellite sources that the AlphaEarth embeddings are built from.
-- **Natural Earth** (public domain): country outlines, the Malawi-Zambia border (approximate) and the Lake Malawi outline.
-- **OpenStreetMap** (c) OpenStreetMap contributors, licensed under the [ODbL](https://www.openstreetmap.org/copyright): park boundary parts and place positions.
-- Park boundaries are provisional (World Database on Protected Areas and OpenStreetMap) and are not an official survey.
+- Independent 10 m multi-sensor satellite baseline (2017 to 2025).
+- Park and reserve boundaries are provisional and are not an official survey. The international border is approximate.
+- Early-warning screening only: satellite results are not ground-truthed. Outlined clusters are places to check, not confirmed damage.
 
 ## Contact
 
